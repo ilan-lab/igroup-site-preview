@@ -179,10 +179,20 @@ def add_chip(h):
     return h[:s]+REL.format(u=R707[0],t=R707[1])+h[s:]
 FL='<li><a class="text-sm text-background/50 hover:text-primary transition-colors" href="{u}">{t}</a></li>'
 def add_footer(h):
-    if 'footlinks:start' not in h or 'href="/product/raphael-707">' in h[h.find('<footer'):]: return h
-    chiro=FL.format(u='/chiropractic-beds',t='מיטה כירופרקטית Raphael')
-    if chiro not in h: return h
-    return h.replace(chiro,chiro+FL.format(u=R707[0],t='Raphael 707 – מיטה כירופרקטית'),1)
+    if 'footlinks:start' not in h: return h
+    foot=h[h.find('<footer'):] if '<footer' in h else h
+    extras=[
+        ('/shockwave-devices','מכשירי גלי הלם לקליניקה'),
+        ('/chiropractic-beds','מיטה כירופרקטית Raphael'),
+        ('/product/raphael-707','Raphael 707 – מיטה כירופרקטית'),
+    ]
+    insert=''
+    for u,t in extras:
+        if f'href="{u}"' not in foot:
+            insert+=FL.format(u=u,t=t)
+    if insert:
+        h=h.replace('<!-- footlinks:start -->','<!-- footlinks:start -->'+insert,1)
+    return h
 def patch_chiro():
     f='chiropractic-beds.html'; o=h=rd(f)
     # a) dedicated page section before the 707 section
