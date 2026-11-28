@@ -218,11 +218,12 @@ def patch_chiro():
         h=re.sub(r'<script type="application/ld\+json">(.*?)</script>',fix,h,flags=re.S)
     wr(f,h,o)
 def patch_misc():
-    # home: link in audience table
+    # home: compact internal-link section before the footer
     f='index.html'; o=h=rd(f)
-    old=L('/chiropractic-beds','מיטה כירופרקטית')+', '+L('/product/robotic-bed','מיטה רובוטית')
-    if old in h and 'href="/product/raphael-707"' not in h.split('<footer')[0]:
-        h=h.replace(old,L('/chiropractic-beds','מיטה כירופרקטית')+' ('+L(RLINK,'Raphael 707')+'), '+L('/product/robotic-bed','מיטה רובוטית'),1)
+    if 'id="home-more"' not in h:
+        blk=('<section id="home-more" class="py-10">'+W+'<h2 class="text-xl md:text-2xl font-bold mb-4 text-center" '+C+'>עוד ציוד לקליניקה מאיי גרופ</h2>'
+             +p('מיטה כירופרקטית '+L(RLINK,'Raphael 707')+' לשיקום הגב (ראו גם '+L('/chiropractic-beds','כל מיטות Raphael')+'), '+L('/shockwave-devices','מכשירי גלי הלם לקליניקה')+' ו'+L('/clinic-equipment','ציוד נוסף לקליניקות')+'. איי גרופ היא יבואנית ומפיצה בישראל, עם אחריות ושירות מקומיים.')+'</div></section>')
+        i=h.find('<footer'); h=h[:i]+blk+h[i:]
     wr(f,h,o)
     # clinic-equipment: card
     f='clinic-equipment.html'; o=h=rd(f)
