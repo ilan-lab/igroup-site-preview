@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Add the LGT-2660AP (PEMF electromagnetic stimulator) to the home page: a feature section
+"""Add the Fast Therapies (Italy, ENF devices) section right after the LGT-2660AP section.
+Add the LGT-2660AP (PEMF electromagnetic stimulator) to the home page: a feature section
 right after #products and a card at the start of the products grid. Idempotent.
 The landing-page URL lives in ONE place: LGT2660_LANDING_URL below. Change it and rerun."""
 import re, sys
@@ -7,6 +8,7 @@ import re, sys
 # ---- LGT2660_LANDING_URL (single source of truth; permanent subdomain not chosen yet) ----
 LGT2660_LANDING_URL = "https://lgt2660-igroup.pages.dev/"
 # ---------------------------------------------------------------------------------------
+
 
 PAGE = "index.html"
 ARROW = ('<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
@@ -19,6 +21,35 @@ def benefit(t):
     return ('<li class="flex items-start gap-3 text-base md:text-lg text-foreground/80 leading-relaxed">'
             '<span class="mt-1 flex-shrink-0 inline-flex items-center justify-center w-6 h-6 rounded-full bg-primary/10 text-primary">' + CHECK + '</span>'
             '<span>' + t + '</span></li>')
+
+# ---- FAST_THERAPIES_URL (single source of truth for the Fast Therapies section) ----
+FAST_THERAPIES_URL = "https://fast.i-group.co.il/"
+# ---------------------------------------------------------------------------------
+
+FAST_SECTION = (
+ '<!-- fast-therapies-home:start -->'
+ '<!-- FAST_THERAPIES_URL = ' + FAST_THERAPIES_URL + ' (change in tools/add_lgt2660ap_home.py and rerun) -->'
+ '<section id="fast-therapies" class="py-20 md:py-28 bg-background relative border-t border-border" dir="rtl">'
+ '<div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">'
+ '<div class="grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-16 items-center">'
+ '<div class="relative order-1">'
+ '<a href="' + FAST_THERAPIES_URL + '" class="group block relative overflow-hidden rounded-3xl border border-border/50 shadow-xl shadow-primary/10" aria-label="Fast Therapies: מכשירי ENF, לאתר">'
+ '<img src="/assets/img/fast-therapies-enf-feature.webp" width="1000" height="1100" loading="lazy" decoding="async" alt="מכשיר ENF Studio של Fast Therapies על עגלה עם מסך, תוצרת איטליה" class="w-full h-auto transition-transform duration-700 group-hover:scale-105">'
+ '</a></div>'
+ '<div class="order-2">'
+ '<div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 border border-primary/20 mb-6"><div class="w-1.5 h-1.5 rounded-full bg-primary"></div>'
+ '<span class="text-xs font-semibold tracking-wide" style="color: rgb(11, 94, 215);">Fast Therapies · תוצרת איטליה · אלקטרותרפיה אדפטיבית</span></div>'
+ '<h2 class="text-3xl md:text-5xl font-bold text-primary mb-4 leading-tight">Fast Therapies<br><span class="text-foreground">מכשירי ENF לפיזיותרפיה ולרפואה.</span></h2>'
+ '<p class="text-lg text-muted-foreground leading-relaxed mb-6">מכשירים רפואיים מבוססי ENF מבית Fast Therapies, תוצרת איטליה, לפיזיותרפיה, לרפואה, לאסתטיקה ולוטרינריה. Fast Therapies מיוצגת בישראל על ידי I-Group Medical Tech.</p>'
+ '<ul class="space-y-3 mb-8">'
+ + benefit('אלקטרותרפיה אדפטיבית: ה־ENF מפיק צורות גל שמשתנות אוטומטית בהתאם לשינויים בעכבת העור, על בסיס משוב (Feedback)')
+ + benefit('מגוון מכשירי ENF לתחומים מקצועיים שונים: פיזיותרפיה, רפואה כללית, אסתטיקה ו־Wellness ווטרינריה')
+ + '</ul>'
+ '<a href="' + FAST_THERAPIES_URL + '" class="inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-md text-base font-semibold transition-colors shadow bg-primary hover:bg-primary/90 text-primary-foreground h-12 px-8" data-product="fast-therapies">'
+ '<span>לאתר Fast Therapies</span>' + ARROW.replace('w-4 h-4', 'w-5 h-5') + '</a>'
+ '</div></div></div></section>'
+ '<!-- fast-therapies-home:end -->'
+)
 
 SECTION = (
  '<!-- lgt2660ap-home:start -->'
@@ -75,8 +106,11 @@ def main():
     i = s.find('<section id="products"')
     j = s.find('</section>', i) + len('</section>')
     s = s[:j] + SECTION + s[j:]
+    s = re.sub(r'<!-- fast-therapies-home:start -->.*?<!-- fast-therapies-home:end -->', '', s, flags=re.S)
+    k = s.find('<!-- lgt2660ap-home:end -->') + len('<!-- lgt2660ap-home:end -->')
+    s = s[:k] + FAST_SECTION + s[k:]
     open(PAGE, "w", encoding="utf-8").write(s)
-    print("ok: card + section added; landing URL =", LGT2660_LANDING_URL)
+    print("ok: card + LGT section + Fast Therapies section; landing URL =", LGT2660_LANDING_URL, "; fast URL =", FAST_THERAPIES_URL)
 
 if __name__ == "__main__":
     main()
