@@ -257,5 +257,53 @@
   "img": "tools/seo/src/professional-shockwave-therapy-machine-lgt-2500s.jpg",
   "og": "og/clinic-equipment.jpg",
   "faq": "gen"
+ },
+ "product__zerovity-r9-4.html": {
+  "t": "Zerovity R9-4 — מערכת סלינג תלוית תקרה לשיקום | איי גרופ",
+  "d": "Zerovity System 3way SET דגם R9-4: מערכת סלינג לשיקום בהתקנת תקרה, מבית 01M. מידות, Master Sling ומדור שומרים על עמוד השדרה בחיים.",
+  "p": 1,
+  "name": "Zerovity R9-4",
+  "img": "assets/img/zerovity-r9-4.webp",
+  "og": "og/product-zerovity-r9-4.jpg"
+ },
+ "product__zerovity-r9-5.html": {
+  "t": "Zerovity R9-5 — מערכת סלינג על סטנד עצמאי | איי גרופ",
+  "d": "Zerovity System 3way SET דגם R9-5: גרסת הסטנד העצמאי של מערכת הסלינג לשיקום מבית 01M.",
+  "p": 1,
+  "name": "Zerovity R9-5",
+  "img": "assets/img/zerovity-r9-5.webp",
+  "og": "og/product-zerovity-r9-5.jpg"
+ },
+ "product__ttm-3.html": {
+  "t": "מיטת טיפול TTM-3 — טיפול ידני וקליני | איי גרופ",
+  "d": "TTM-3 מסדרת TTM של 01M: מיטת טיפול ידני עם פתח פנים, הגבהה מארבעה צדדים ונעילת גלגלים כוללת.",
+  "p": 1,
+  "name": "TTM-3",
+  "img": "assets/img/ttm-3.webp",
+  "og": "og/product-ttm-3.jpg"
+ },
+ "product__ttm-5.html": {
+  "t": "מיטת טיפול TTM-5 — טיפול ידני וקליני | איי גרופ",
+  "d": "TTM-5 מסדרת TTM של 01M: מיטת טיפול ידני עם תומכי זרועות, הגבהה מארבעה צדדים ונעילת גלגלים כוללת.",
+  "p": 1,
+  "name": "TTM-5",
+  "img": "assets/img/ttm-5.webp",
+  "og": "og/product-ttm-5.jpg"
+ },
+ "product__lgt-2900u.html": {
+  "t": "LGT-2900U — אולטרסאונד טיפולי נייד | איי גרופ",
+  "d": "LGT-2900U של Longest: אולטרסאונד טיפולי נייד, 2.8 ק״ג, סוללת 9000mAh, שני ערוצים, מסך 10.1 אינץ׳ ו־42 פרוטוקולים. ייעוץ והדגמה באיי גרופ.",
+  "p": 1,
+  "name": "LGT-2900U",
+  "img": "assets/img/lgt-2900u.webp",
+  "og": "og/product-lgt-2900u.jpg"
+ },
+ "product__lgt-2900eu.html": {
+  "t": "LGT-2900EU — אולטרסאונד משולב אלקטרותרפיה | איי גרופ",
+  "d": "LGT-2900EU של Longest: 2 ערוצי אולטרסאונד ו־4 ערוצי אלקטרותרפיה, מודול נשלף, אלקטרודות ואקום ומסך 10.1 אינץ׳. ייעוץ והדגמה באיי גרופ.",
+  "p": 1,
+  "name": "LGT-2900EU",
+  "img": "assets/img/lgt-2900eu.webp",
+  "og": "og/product-lgt-2900eu.jpg"
  }
 }
