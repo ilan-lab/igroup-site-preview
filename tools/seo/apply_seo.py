@@ -37,11 +37,11 @@ for f,v in d.items():
        f'<meta name="twitter:title" content="{e(v["t"])}">',f'<meta name="twitter:description" content="{e(v["d"])}">',
        f'<meta name="twitter:image" content="{img}">']
     if prod:
-        ld={"@context":"https://schema.org","@type":["Product","MedicalDevice"],"name":v['name'],"description":v['d'],"image":img,"url":url,
+        # MedicalDevice only. schema.org/Product is a Product snippet, and Google requires
+        # offers, review, or aggregateRating. Do not invent prices, offers, reviews, or ratings.
+        ld={"@context":"https://schema.org","@type":"MedicalDevice","name":v['name'],"description":v['d'],"image":img,"url":url,
             "brand":{"@type":"Brand","name":v['name'].split()[0]},
-            "seller":{"@type":"Organization","name":"I-Group Medical Tech","telephone":PHONE_INTL,"url":SITE+"/"},
-            "offers":{"@type":"Offer","url":url,"availability":"https://schema.org/InStock","priceCurrency":"ILS",
-                      "seller":{"@type":"Organization","name":"I-Group Medical Tech","telephone":PHONE_INTL,"url":SITE}}}
+            "seller":{"@type":"Organization","name":"I-Group Medical Tech","telephone":PHONE_INTL,"url":SITE+"/"}}
         m.append('<script type="application/ld+json">'+json.dumps(ld,ensure_ascii=False)+'</script>')
     if f=='index.html': m.append('<script type="application/ld+json">'+json.dumps(ORG,ensure_ascii=False)+'</script>')
     elif not v.get('nf'):

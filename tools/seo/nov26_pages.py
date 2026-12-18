@@ -1,9 +1,11 @@
 """Nov 26 2026: build /shockwave-devices and /chiropractic-beds from the Ultrawave page template.
 Run from repo root: python3 tools/seo/nov26_pages.py"""
-import json, re, html, sys
+import json, re, html, sys, os
 sys.path.insert(0,'tools/seo')
+sys.path.insert(0,'tools')
 from make_og import product as og_product
-from youtube_video import video_ld, video_section
+from youtube_video import video_ld_script, video_section
+from fix_nav import apply_wa
 BASE='https://i-group.co.il'
 C='style="color: rgb(11, 94, 215);"'
 tpl=open('product/ultrawave-lgt-2620.html',encoding='utf-8').read()
@@ -22,7 +24,9 @@ def seo(title,desc,path,og,ogalt,ld):
        '<meta property="og:image:height" content="630">',f'<meta property="og:image:alt" content="{esc(ogalt)}">',
        '<meta name="twitter:card" content="summary_large_image">',f'<meta name="twitter:title" content="{esc(title)}">',
        f'<meta name="twitter:description" content="{esc(desc)}">',f'<meta name="twitter:image" content="{ogu}">']
-    for o in ld: m.append('<script type="application/ld+json">'+json.dumps(o,ensure_ascii=False)+'</script>')
+    for o in ld:
+        if isinstance(o, str): m.append(o)
+        else: m.append('<script type="application/ld+json">'+json.dumps(o,ensure_ascii=False)+'</script>')
     return '<!-- seo:start -->\n'+'\n'.join(m)+'\n<!-- seo:end -->'
 def crumbs(name,path):
     return {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[
@@ -73,7 +77,7 @@ def build(path,file,title,desc,og,ogalt,ld,body):
     h=HEAD
     a=h.find('<!-- seo:start -->'); b=h.find('<!-- seo:end -->')+len('<!-- seo:end -->')
     h=h[:a]+seo(title,desc,path,og,ogalt,ld)+h[b:]
-    out=h+body+FOOT
+    out=apply_wa(h+body+FOOT, file)
     open(file,'w',encoding='utf-8').write(out)
     print('wrote',file,len(title),len(desc))
 
@@ -128,8 +132,10 @@ def main():
     body+=faqsec(faq)
     body+=disclaimer('המידע בעמוד מיועד לאנשי מקצוע בתחום הבריאות ואינו מהווה ייעוץ רפואי. ההחלטה על טיפול ועל פרוטוקול הטיפול היא באחריות המטפל המוסמך.')
     body+=related([('טיפול בגלי הלם – מדריך לקליניקות','/shockwave-therapy'),('Ultrawave LGT-2620','/product/ultrawave-lgt-2620'),('PowerShocker LGT-2500S PLUS','/product/powershocker-lgt-2500s-plus'),('קריותרפיה רפואית','/cryotherapy'),('מכשירים לקליניקות','/clinic-equipment'),('מיטה כירופרקטית Raphael','/chiropractic-beds')])
-    og_product('מכשירי גלי הלם לקליניקה','ממוקדים ורדיאליים | Ultrawave · PowerShocker','tools/seo/src/'+[x for x in __import__('os').listdir('tools/seo/src') if '3075a8a23' in x][0],'og/shockwave-devices.jpg')
-    build(path,'shockwave-devices.html',title,desc,'og/shockwave-devices.jpg','מכשירי גלי הלם לקליניקה – איי גרופ',[crumbs('מכשירי גלי הלם לקליניקה',path),il,faqld(faq),video_ld()],body)
+    og_out='og/shockwave-devices.jpg'
+    if not os.path.exists(og_out):
+        og_product('מכשירי גלי הלם לקליניקה','ממוקדים ורדיאליים | Ultrawave · PowerShocker','tools/seo/src/'+[x for x in os.listdir('tools/seo/src') if '3075a8a23' in x][0],og_out)
+    build(path,'shockwave-devices.html',title,desc,'og/shockwave-devices.jpg','מכשירי גלי הלם לקליניקה – איי גרופ',[crumbs('מכשירי גלי הלם לקליניקה',path),il,faqld(faq),video_ld_script()],body)
 
     # ================= 2. chiropractic-beds =================
     path='/chiropractic-beds'
@@ -188,8 +194,18 @@ def main():
     body+=faqsec(faq)
     body+=disclaimer('הנתונים הטכניים בעמוד לקוחים מפרסומי היצרן Young Il M (01M) ועשויים להשתנות. המידע מיועד לאנשי מקצוע ואינו מהווה ייעוץ רפואי.')
     body+=related([('דקומפרסיה של עמוד השדרה','/spinal-decompression'),('Spine-MT','/product/spine-mt'),('Spine MT Core','/product/spine-mt-core'),('מיטה רובוטית טיפולית','/product/robotic-bed'),('מכשירי גלי הלם לקליניקה','/shockwave-devices'),('מכשירים לקליניקות','/clinic-equipment')])
-    og_product('מיטה כירופרקטית Raphael','לשיקום הגב | דגמים 707 ו-606','tools/seo/src/raphael-707.png','og/chiropractic-beds.jpg')
-    build(path,'chiropractic-beds.html',title,desc,'og/chiropractic-beds.jpg','מיטה כירופרקטית Raphael – איי גרופ',[crumbs('מיטה כירופרקטית Raphael',path),faqld(faq)],body)
+    og_out='og/chiropractic-beds.jpg'
+    if not os.path.exists(og_out):
+        og_product('מיטה כירופרקטית Raphael','לשיקום הגב | דגמים 707 ו-606','tools/seo/src/raphael-707.png',og_out)
+    # MedicalDevice only: a Product type is a Product snippet, and Google requires offers,
+    # review, or aggregateRating. This site does not publish prices or reviews.
+    device={"@context":"https://schema.org","@type":"MedicalDevice","name":"מיטה כירופרקטית Raphael 707 / 606",
+      "description":"מיטות כירופרקטיות מסדרת Raphael של היצרן הקוריאני Young Il M (01M), כולל Raphael 707 ו-Raphael 606, לשיקום הגב בקליניקות. איי גרופ משווקת ומייבאת אותן לישראל.",
+      "url":BASE+path,"brand":{"@type":"Brand","name":"Raphael"},
+      "manufacturer":{"@type":"Organization","name":"Young Il M (01M)"},
+      "seller":{"@type":"Organization","name":"I-Group Medical Tech","url":BASE+"/","telephone":"+972-54-900-7723"},
+      "model":"Raphael 707, Raphael 606","image":BASE+"/og/chiropractic-beds.jpg"}
+    build(path,'chiropractic-beds.html',title,desc,'og/chiropractic-beds.jpg','מיטה כירופרקטית Raphael – איי גרופ',[crumbs('מיטה כירופרקטית Raphael',path),faqld(faq),device],body)
 
 if __name__=='__main__':
     main()

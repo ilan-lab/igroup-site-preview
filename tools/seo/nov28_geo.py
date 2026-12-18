@@ -5,15 +5,17 @@ What it does
     'יבואנית רשמית ובלעדית' only where the site already states exclusive importer (Longest products);
     everything else keeps the 'יבואנית ומפיצה' wording.
  2. Short English summary (lang="en") under it (data-geo-en="1").
- 3. New dedicated page /product/raphael-707 (Raphael 707 only) + FAQ/Product JSON-LD + OG image,
+ 3. New dedicated page /product/raphael-707 (Raphael 707 only) + FAQ/MedicalDevice JSON-LD + OG image,
     internal links from home, clinic-equipment, blog, chiropractic-beds, related chips, footer.
  4. Strengthens /chiropractic-beds (buying guide section, 707 link, 3 extra FAQs + FAQPage JSON-LD).
  5. sitemap.xml + llms.txt entries.
 """
 import re, json, glob, html, sys, os
 sys.path.insert(0,'tools/seo')
+sys.path.insert(0,'tools')
 from nov26_pages import (sec,p,ul,card,grid,small,table,faqsec,related,disclaimer,seo,crumbs,faqld,C,W,esc,BASE)
 from make_og import product as og_product
+from fix_nav import apply_wa
 TODAY='2026-11-28'
 changed=set()
 def rd(f): return open(f,encoding='utf-8').read()
@@ -146,8 +148,11 @@ def build707():
       p('לסקירה כללית של הסדרה ראו את עמוד '+L('/chiropractic-beds','מיטה כירופרקטית Raphael – לשיקום הגב')+', ולמדריך לבחירת מיטה כירופרקטית לקליניקה קראו את '+L('/blog/chiropractic-table-guide','המדריך בבלוג')+'. סקירה של כל המכשור לקליניקה: '+L('/clinic-equipment','מכשירים לקליניקות')+'.'))
     body+=disclaimer('הנתונים הטכניים בעמוד לקוחים מפרסומי היצרן Young Il M (01M) ועשויים להשתנות. המידע מיועד לאנשי מקצוע ואינו מהווה ייעוץ רפואי.')
     body+=related([('מיטה כירופרקטית Raphael – לשיקום הגב','/chiropractic-beds'),('מדריך: מיטה כירופרקטית לקליניקה','/blog/chiropractic-table-guide'),('דקומפרסיה של עמוד השדרה','/spinal-decompression'),('Spine-MT','/product/spine-mt'),('מיטה רובוטית טיפולית','/product/robotic-bed'),('מכשירים לקליניקות','/clinic-equipment')])
-    og_product('מיטה כירופרקטית Raphael 707','לשיקום הגב','tools/seo/src/raphael-707.png','og/product-raphael-707.jpg')
-    prod={"@context":"https://schema.org","@type":["Product","MedicalDevice"],"@id":BASE+RLINK+"#product",
+    og_out='og/product-raphael-707.jpg'
+    if not os.path.exists(og_out):
+        og_product('מיטה כירופרקטית Raphael 707','לשיקום הגב','tools/seo/src/raphael-707.png',og_out)
+    # MedicalDevice only: Product snippets require offers, review, or aggregateRating.
+    prod={"@context":"https://schema.org","@type":"MedicalDevice","@id":BASE+RLINK+"#product",
       "name":"מיטה כירופרקטית Raphael 707","alternateName":["Raphael 707","Raphael 707-K chiropractic table"],"model":"707",
       "description":"מיטה כירופרקטית Raphael 707 לשיקום הגב של היצרן הקוריאני Young Il M (01M): דרופ מוטורי ללא מדחס, פלקסיה אוטומטית עד 22.4°, מתיחה צירית עד 10 ס\"מ, כיפוף צידי, הגבהה חשמלית 59–89 ס\"מ ומסך מגע 10 אינץ׳.",
       "url":BASE+RLINK,"brand":{"@type":"Brand","name":"Raphael"},"category":"Medical Devices > Chiropractic Tables",
@@ -163,7 +168,7 @@ def build707():
     h=head
     a=h.find('<!-- seo:start -->'); b=h.find('<!-- seo:end -->')+len('<!-- seo:end -->')
     h=h[:a]+seo(title,desc,path,'og/product-raphael-707.jpg','מיטה כירופרקטית Raphael 707 – איי גרופ',[bc,faqld(FAQ707),prod])+h[b:]
-    out=h+body+foot
+    out=apply_wa(h+body+foot, 'product/raphael-707.html')
     f='product/raphael-707.html'
     if not os.path.exists(f) or rd(f)!=out:
         open(f,'w',encoding='utf-8').write(out); changed.add(f)

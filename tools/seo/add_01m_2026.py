@@ -127,7 +127,9 @@ def write_page(path, file, title, desc, og, ogalt, ld, body):
     print('wrote', file)
 
 def product_ld(name, alt_names, model, desc, path, brand, image, props):
-    return {"@context": "https://schema.org", "@type": ["Product", "MedicalDevice"],
+    # MedicalDevice only. Product snippets require offers, review, or aggregateRating,
+    # and these pages do not publish prices or reviews.
+    return {"@context": "https://schema.org", "@type": "MedicalDevice",
             "@id": BASE + path + "#product", "name": name, "alternateName": alt_names, "model": model,
             "description": desc, "url": BASE + path, "brand": {"@type": "Brand", "name": brand},
             "category": "Medical Devices", "manufacturer": {"@type": "Organization", "name": "01M (Young Il M)"},
