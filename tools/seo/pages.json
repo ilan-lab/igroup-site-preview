@@ -305,5 +305,21 @@
   "name": "LGT-2900EU",
   "img": "assets/img/lgt-2900eu.webp",
   "og": "og/product-lgt-2900eu.jpg"
+ },
+ "product__emfocus-v.html": {
+  "t": "EMFOCUS V — גלי הלם ממוקדים אלקטרומגנטיים | איי גרופ",
+  "d": "EMFOCUS V של איי גרופ: גלי הלם ממוקדים אלקטרומגנטיים, תדר 1–10 הרץ, עומק מוקד 65 מ״מ ועומק טיפול עד 120 מ״מ, שליטה במפלס המים בלי פדי ג׳ל, ו־29 פרוטוקולים. ייעוץ והדגמה.",
+  "p": 1,
+  "name": "EMFOCUS V",
+  "img": "assets/img/emfocus-v-hero-transparent.webp",
+  "og": "og/product-emfocus-v.jpg"
+ },
+ "product__piezonia.html": {
+  "t": "PIEZONIA — גלי הלם ממוקדים פיאזואלקטריים | איי גרופ",
+  "d": "PIEZONIA של איי גרופ, דגם PZO-G1: גלי הלם ממוקדים פיאזואלקטריים, עומק מוקד 0–65 מ״מ עם 7 פדי ג׳ל, מסך מגע 13.3 אינץ׳, 1–20 רמות עוצמה, 1–10 הרץ ו־5,000,000 פולסים לידית.",
+  "p": 1,
+  "name": "PIEZONIA",
+  "img": "assets/img/piezonia-black-hero-transparent.webp",
+  "og": "og/product-piezonia.jpg"
  }
 }
