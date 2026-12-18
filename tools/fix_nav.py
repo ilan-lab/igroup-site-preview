@@ -141,15 +141,19 @@ def fix(h, is_home):
     return h
 
 
-n = 0
-for d, _, fs in os.walk(ROOT):
-    if '/.git' in d or d.endswith('/.git') or '/tools' in d or d.endswith('/tools'): continue
-    for f in fs:
-        if not f.endswith('.html'): continue
-        p = os.path.join(d, f); h = open(p, encoding='utf-8').read()
-        if 'http-equiv="refresh"' in h: continue  # redirect stubs
-        rel = os.path.relpath(p, ROOT)
-        nh = fix(h, rel == 'index.html')
-        nh = apply_wa(nh, rel)
-        if nh != h: open(p, 'w', encoding='utf-8').write(nh); n += 1
-print('fix_nav: updated', n, 'files')
+def main():
+    n = 0
+    for d, _, fs in os.walk(ROOT):
+        if '/.git' in d or d.endswith('/.git') or '/tools' in d or d.endswith('/tools'): continue
+        for f in fs:
+            if not f.endswith('.html'): continue
+            p = os.path.join(d, f); h = open(p, encoding='utf-8').read()
+            if 'http-equiv="refresh"' in h: continue  # redirect stubs
+            rel = os.path.relpath(p, ROOT)
+            nh = fix(h, rel == 'index.html')
+            nh = apply_wa(nh, rel)
+            if nh != h: open(p, 'w', encoding='utf-8').write(nh); n += 1
+    print('fix_nav: updated', n, 'files')
+
+if __name__ == '__main__':
+    main()

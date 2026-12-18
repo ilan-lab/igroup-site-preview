@@ -127,7 +127,7 @@ sm=rd('sitemap.xml'); o=sm
 for path in ['/shockwave-devices','/chiropractic-beds']:
     if f'<loc>https://i-group.co.il{path}</loc>' not in sm:
         sm=sm.replace('</urlset>',f'  <url><loc>https://i-group.co.il{path}</loc><lastmod>{TODAY}</lastmod></url>\n</urlset>')
-for f in list(changed)+['shockwave-devices.html','chiropractic-beds.html']:
+for f in list(changed):
     if f in STUBS: continue
     path='/' if f=='index.html' else '/'+f[:-5]
     sm=re.sub(r'(<loc>https://i-group\.co\.il'+re.escape(path)+r'</loc><lastmod>)[^<]+',r'\g<1>'+TODAY,sm)
