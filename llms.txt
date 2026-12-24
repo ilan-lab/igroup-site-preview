@@ -72,6 +72,7 @@ Raphael 707: a chiropractic table for back rehabilitation (motorized drop, autom
 - ציוד לקליניקה: https://i-group.co.il/clinic-equipment
 - הוראות הגעה: https://i-group.co.il/address
 - בלוג: https://i-group.co.il/blog/
+- ספריית סרטוני מכשירים וטיפולים: https://amiram.i-group.co.il
 - אתר Biomag ללקוחות: https://biomag.i-group.co.il/
 - קליניקת יורו קליניק (טיפולים): https://euroclinic.co.il/
 
