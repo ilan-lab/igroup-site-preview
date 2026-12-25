@@ -167,6 +167,11 @@ section { overflow-x: clip; }
   .flex-col.sm\:flex-row { width: 100%; max-width: 20rem; }
   .flex-col.sm\:flex-row > button, .flex-col.sm\:flex-row > a { width: 100%; }
 }
+/* homepage hero CTAs: wrap cleanly when the extra סרטונים button is present */
+#root .flex.flex-col.sm\:flex-row.flex-wrap.justify-center.gap-3.mb-10 {
+  flex-wrap: wrap;
+  justify-content: center;
+}
 
 /* floating WhatsApp / toast: never block content edges or notches */
 .fixed.bottom-6, .fixed.bottom-4, .fixed.bottom-5 { bottom: max(1rem, env(safe-area-inset-bottom)); }
