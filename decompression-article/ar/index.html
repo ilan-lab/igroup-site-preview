@@ -9,6 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="/assets/img/logo.png">
 <link rel="stylesheet" href="../assets/style.css">
 <!-- Taboola Pixel Code -->
 <script type='text/javascript'>
@@ -79,6 +80,8 @@
 
   <p class="quote">الهدف ليس استبدال المعالج، بل منحه أداة محوسبة ومضبوطة لعلاج الحالات التي لا يكفي فيها العمل اليدوي وحده دائمًا.</p>
 
+  <p class="cta-wrap"><a class="btn" href="#lead">لتنسيق عرض في صالة العرض</a></p>
+
   <h2>كيف تبدو جلسة تخفيف الضغط في العيادة</h2>
   <p>يستلقي المريض على السرير ويُثبَّت بأحزمة مخصّصة. يختار المعالج الجزء المستهدف (القطني أو العنقي) والزاوية والقوة، ويطبّق النظام دورات متدرّجة من الشدّ والاسترخاء. تستغرق الجلسة عادةً نحو 20 إلى 45 دقيقة، ويُقدَّم العلاج كسلسلة جلسات. ويُنصح بدمج تمارين التثبيت.</p>
   <p>وكما في أي علاج، هناك دواعي استعمال وموانع، ويحدّد الملاءمة مختص مؤهّل.</p>
@@ -133,15 +136,16 @@
   <h2>لمن يناسب، ولمن لا يناسب</h2>
   <p>الأنظمة مخصّصة للعيادات والمختصين الذين يعالجون مرضى آلام الظهر والرقبة ويرغبون في توسيع مجموعة العلاجات التحفّظية لديهم. وهي لا تُباع للمرضى الأفراد. والقرار بشأن المسار العلاجي لكل مريض يعود للمختص المعالج، وتخفيف الضغط لا يناسب كل مريض.</p>
 
-  <section class="inquiry" id="demo-form" aria-labelledby="form-title">
+  <section class="inquiry" id="lead" aria-labelledby="form-title">
     <div class="inquiry-head">
       <h2 id="form-title">تنسيق عرض في صالة العرض</h2>
       <p>املأوا البيانات وسيتواصل معكم مندوب من I-Group لتنسيق عرض سريري لأنظمة تخفيف الضغط.</p>
     </div>
-    <form id="lead-form" action="https://formsubmit.co/ilan@i-group.co.il" method="POST">
+    <form id="lead-form" action="https://formsubmit.co/ilan@i-group.co.il" method="POST" accept-charset="UTF-8">
       <input type="hidden" name="_next" value="https://i-group.co.il/thank-you/contact">
       <input type="hidden" name="_captcha" value="false">
       <input type="hidden" name="_template" value="table">
+      <input type="hidden" name="_language" value="ar">
       <input type="hidden" name="_subject" value="ליד Taboola (ערבית) - הדגמת מיטת דקומפרסיה">
       <input type="hidden" name="language" value="ar">
       <input type="hidden" name="source" value="Taboola advertorial preview - AR">
@@ -191,7 +195,7 @@
       <div class="demo-head">تنسيق عرض في صالة العرض</div>
       <div class="demo-body">
         <p>أصحاب العيادات والمختصون مدعوّون لمشاهدة أنظمة تخفيف الضغط أثناء العمل، في عرض سريري عملي في صالة العرض لدى I-Group.</p>
-        <a class="btn" href="#demo-form">لتنسيق عرض في صالة العرض</a>
+        <a class="btn" href="#lead">لتنسيق عرض في صالة العرض</a>
         <small>للمختصين فقط</small>
       </div>
     </div>
@@ -245,13 +249,39 @@
 
 <script>
 (function () {
+  var lead = document.getElementById('lead');
   var form = document.getElementById('lead-form');
-  if (form) {
-    form.addEventListener('submit', function () {
-      window._tfa = window._tfa || [];
-      window._tfa.push({notify: 'event', name: 'lead', id: 2162986});
-    });
+
+  function scrollToLead(e) {
+    if (!lead) return;
+    if (e) e.preventDefault();
+    lead.scrollIntoView({behavior: 'smooth', block: 'start'});
+    if (history.replaceState) history.replaceState(null, '', '#lead');
+    var first = form && form.querySelector('input:not([type=hidden]), select');
+    if (first) setTimeout(function () { first.focus({preventScroll: true}); }, 350);
   }
+
+  document.querySelectorAll('a[href="#lead"]').forEach(function (link) {
+    link.addEventListener('click', scrollToLead);
+  });
+
+  if (location.hash === '#lead' || location.hash === '#lead-form' || location.hash === '#demo-form') {
+    setTimeout(function () { scrollToLead(); }, 50);
+  }
+
+  if (!form) return;
+
+  form.addEventListener('submit', function (e) {
+    if (!form.checkValidity()) return;
+    e.preventDefault();
+    window._tfa = window._tfa || [];
+    window._tfa.push({notify: 'event', name: 'lead', id: 2162986});
+    var btn = form.querySelector('button[type="submit"]');
+    if (btn) btn.disabled = true;
+    setTimeout(function () {
+      HTMLFormElement.prototype.submit.call(form);
+    }, 300);
+  });
 })();
 </script>
 </body>
