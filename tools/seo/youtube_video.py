@@ -13,7 +13,8 @@ THUMB = f'https://i.ytimg.com/vi/{VIDEO_ID}/maxresdefault.jpg'
 WATCH = f'https://www.youtube.com/watch?v={VIDEO_ID}'
 EMBED = f'https://www.youtube.com/embed/{VIDEO_ID}'
 EMBED_PRIVACY = f'https://www.youtube-nocookie.com/embed/{VIDEO_ID}'
-UPLOAD_DATE = '2026-11-27'
+# ISO-8601 with Israel offset so Google Search Console accepts VideoObject.uploadDate.
+UPLOAD_DATE = '2026-11-27T00:00:00+02:00'
 DURATION = 'PT8M25S'
 MARK = 'yt-focused-vs-radial'
 
