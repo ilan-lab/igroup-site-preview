@@ -1,5 +1,5 @@
 """Nov 28 2026 GEO pass (idempotent). Run from repo root AFTER nov26_pages.py and nov26_sitewide.py:
-    python3 tools/seo/nov26_pages.py && python3 tools/seo/nov26_sitewide.py && python3 tools/seo/nov28_geo.py
+    python3 tools/seo/nov26_pages.py && python3 tools/seo/nov26_sitewide.py && python3 tools/seo/nov28_geo.py && python3 tools/seo/embed_shockwave_video.py && python3 tools/seo/dec28_shockwave_seo.py
 What it does
  1. Official-importer / importer+distributor first paragraph (data-geo-importer="2") on every product page.
     'יבואנית רשמית ובלעדית' only where the site already states exclusive importer (Longest products);

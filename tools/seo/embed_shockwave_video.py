@@ -32,31 +32,57 @@ BLOG = [
 
 def strip_existing(html):
     html = re.sub(rf'<!-- {MARK}:start -->.*?<!-- {MARK}:end -->', '', html, flags=re.S)
-    html = re.sub(rf'<!-- {MARK}-ld:start -->.*?<!-- {MARK}-ld:end -->', '', html, flags=re.S)
+    # Keep VideoObject JSON-LD in place so FAQ/ItemList order stays stable.
     # also remove a leftover TOC li if re-running
     html = html.replace(TOC_LI, '')
     return html
 
 def insert_ld(html):
+    block = video_ld_script()
     if f'<!-- {MARK}-ld:start -->' in html:
-        return html
+        return re.sub(
+            rf'<!-- {MARK}-ld:start -->.*?<!-- {MARK}-ld:end -->',
+            block,
+            html,
+            count=1,
+            flags=re.S,
+        )
     if '<!-- seo:end -->' not in html:
         raise SystemExit('missing <!-- seo:end -->')
-    return html.replace('<!-- seo:end -->', video_ld_script() + '\n<!-- seo:end -->', 1)
+    return html.replace('<!-- seo:end -->', block + '\n<!-- seo:end -->', 1)
 
 def insert_after_hero(html, alt):
+    block = video_section(alt=alt)
+    if f'<!-- {MARK}:start -->' in html:
+        return re.sub(
+            rf'<!-- {MARK}:start -->.*?<!-- {MARK}:end -->',
+            block,
+            html,
+            count=1,
+            flags=re.S,
+        )
     # first </section> after the visible h1 (color style) — the hero
     m = re.search(r'<h1 class="text-3xl md:text-4xl font-bold mb-2".*?</section>', html, re.S)
     if not m:
         raise SystemExit('could not find hero section after h1')
-    return html[:m.end()] + video_section(alt=alt) + html[m.end():]
+    return html[:m.end()] + block + html[m.end():]
 
 def insert_blog(html, after, toc_mode):
-    idx = html.find(after)
-    if idx < 0:
-        raise SystemExit(f'anchor not found: {after[:60]}')
-    at = idx + len(after)
-    html = html[:at] + video_blog_block() + html[at:]
+    block = video_blog_block()
+    if f'<!-- {MARK}:start -->' in html:
+        html = re.sub(
+            rf'<!-- {MARK}:start -->.*?<!-- {MARK}:end -->',
+            block,
+            html,
+            count=1,
+            flags=re.S,
+        )
+    else:
+        idx = html.find(after)
+        if idx < 0:
+            raise SystemExit(f'anchor not found: {after[:60]}')
+        at = idx + len(after)
+        html = html[:at] + block + html[at:]
     # TOC
     if toc_mode == 'start':
         html = html.replace('<ol>', '<ol>' + TOC_LI, 1)
