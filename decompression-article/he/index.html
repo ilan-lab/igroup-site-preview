@@ -141,32 +141,25 @@
       <h2 id="form-title">תיאום הדגמה באולם התצוגה</h2>
       <p>מלאו את הפרטים ונציג I-Group יחזור אליכם לתיאום הדגמה קלינית של מערכות הדקומפרסיה.</p>
     </div>
-    <form id="lead-form" action="https://formsubmit.co/ilan@i-group.co.il" method="POST" accept-charset="UTF-8">
-      <input type="hidden" name="_next" value="https://i-group.co.il/thank-you/contact">
-      <input type="hidden" name="_captcha" value="false">
-      <input type="hidden" name="_template" value="table">
-      <input type="hidden" name="_language" value="he">
-      <input type="hidden" name="_subject" value="ליד Taboola (עברית) - הדגמת מיטת דקומפרסיה">
-      <input type="hidden" name="language" value="he">
-      <input type="hidden" name="source" value="Taboola advertorial preview - HE">
+    <form id="lead-form" method="POST" accept-charset="UTF-8">
       <div class="hp" aria-hidden="true"><label>אל תמלאו שדה זה<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
 
       <div class="fields">
         <div class="field">
           <label for="full_name">שם מלא <span class="req">*</span></label>
-          <input id="full_name" name="שם מלא" type="text" autocomplete="name" required>
+          <input id="full_name" name="full_name" type="text" autocomplete="name" required>
         </div>
         <div class="field">
           <label for="phone">טלפון נייד <span class="req">*</span></label>
-          <input id="phone" name="טלפון נייד" type="tel" inputmode="tel" autocomplete="tel" required>
+          <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required>
         </div>
         <div class="field">
           <label for="clinic">שם הקליניקה / המרכז <span class="req">*</span></label>
-          <input id="clinic" name="שם הקליניקה / המרכז" type="text" autocomplete="organization" required>
+          <input id="clinic" name="clinic" type="text" autocomplete="organization" required>
         </div>
         <div class="field">
           <label for="role">תפקיד מקצועי <span class="req">*</span></label>
-          <select id="role" name="תפקיד מקצועי" required>
+          <select id="role" name="role" required>
             <option value="" selected disabled>בחרו תפקיד</option>
             <option value="פיזיותרפיסט/ית">פיזיותרפיסט/ית</option>
             <option value="כירופרקט/ית">כירופרקט/ית</option>
@@ -177,11 +170,12 @@
         </div>
         <div class="field full">
           <label for="city">עיר / אזור <span class="req">*</span></label>
-          <input id="city" name="עיר / אזור" type="text" autocomplete="address-level2" required>
+          <input id="city" name="city" type="text" autocomplete="address-level2" required>
         </div>
       </div>
 
       <p class="notice">הפנייה מיועדת לבעלי קליניקות ואנשי מקצוע בלבד - לא למטופלים פרטיים</p>
+      <p class="lead-error" id="lead-error" hidden role="alert"></p>
       <button class="btn block" type="submit">לתיאום הדגמה באולם התצוגה</button>
       <p class="privacy">הפרטים ישמשו ליצירת קשר בנוגע להדגמה ולמערכות הדקומפרסיה בלבד.</p>
     </form>
@@ -271,16 +265,75 @@
 
   if (!form) return;
 
+  var WEBHOOK = 'https://hook.eu1.make.com/ekqkvxc8hny1w1aa9zjipnnc51mwvrvg';
+  var SUCCESS_TEXT = 'תודה, הפרטים התקבלו. נציג I-Group יחזור אליכם בהקדם לתיאום הדגמה באולם התצוגה.';
+  var ERROR_TEXT = 'לא הצלחנו לשלוח את הפרטים. נסו שוב או התקשרו ל-054-9007723.';
+  var SENDING_TEXT = 'שולח פרטים...';
+  var errorBox = document.getElementById('lead-error');
+  var btn = form.querySelector('button[type="submit"]');
+  var submitLabel = btn ? btn.textContent : '';
+
+  function showSuccess() {
+    var box = document.createElement('div');
+    box.className = 'lead-success';
+    box.setAttribute('role', 'status');
+    box.textContent = SUCCESS_TEXT;
+    form.replaceWith(box);
+  }
+
+  function showError() {
+    if (btn) {
+      btn.disabled = false;
+      btn.textContent = submitLabel;
+    }
+    if (errorBox) {
+      errorBox.hidden = false;
+      errorBox.textContent = ERROR_TEXT;
+    }
+  }
+
   form.addEventListener('submit', function (e) {
     if (!form.checkValidity()) return;
     e.preventDefault();
-    window._tfa = window._tfa || [];
-    window._tfa.push({notify: 'event', name: 'lead', id: 2162986});
-    var btn = form.querySelector('button[type="submit"]');
-    if (btn) btn.disabled = true;
-    setTimeout(function () {
-      HTMLFormElement.prototype.submit.call(form);
-    }, 300);
+
+    var honey = form.querySelector('[name="_honey"]');
+    if (honey && honey.value) {
+      showSuccess();
+      return;
+    }
+
+    if (errorBox) {
+      errorBox.hidden = true;
+      errorBox.textContent = '';
+    }
+    if (btn) {
+      btn.disabled = true;
+      btn.textContent = SENDING_TEXT;
+    }
+
+    var payload = {
+      full_name: form.full_name.value.trim(),
+      phone: form.phone.value.trim(),
+      clinic: form.clinic.value.trim(),
+      role: form.role.value,
+      city: form.city.value.trim(),
+      language: 'he',
+      source: 'Taboola - דקומפרסיה (עברית)',
+      page_url: window.location.href
+    };
+
+    fetch(WEBHOOK, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    }).then(function (res) {
+      if (!res.ok) throw new Error('submit failed');
+      window._tfa = window._tfa || [];
+      window._tfa.push({notify: 'event', name: 'lead', id: 2162986});
+      showSuccess();
+    }).catch(function () {
+      showError();
+    });
   });
 })();
 </script>
