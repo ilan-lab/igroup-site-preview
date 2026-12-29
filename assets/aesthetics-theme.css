@@ -1,0 +1,414 @@
+/* aesthetics-theme.css — I-Group Aesthetics Palette (Obsidian #0E121B + I-Group Blue #4276E8 + Sky-Blue #CBE8FD Product Stage, NO Podium)
+   Loaded after style0.css and improve.css. Preserves 100% of existing layout, grids, and structure. */
+
+:root {
+  /* Obsidian Dark Surfaces */
+  --background: 222 32% 8%;        /* #0E121B */
+  --foreground: 210 40% 98%;       /* #F8FAFC */
+  --card: 224 33% 11%;             /* #131826 */
+  --card-foreground: 210 40% 98%;  /* #F8FAFC */
+  --popover: 224 33% 13%;          /* #161C2C */
+  --popover-foreground: 210 40% 98%;
+
+  /* Signature I-Group Blue */
+  --primary: 221 78% 58%;          /* #4276E8 */
+  --primary-foreground: 0 0% 100%; /* #FFFFFF */
+  --secondary: 224 33% 13%;        /* #161C2C */
+  --secondary-foreground: 213 27% 84%; /* #CBD5E1 */
+  --muted: 223 28% 15%;
+  --muted-foreground: 215 20% 68%; /* #94A3B8+ */
+  --accent: 221 78% 58%;
+  --accent-foreground: 0 0% 100%;
+  --border: 217 33% 19%;           /* #1E293B */
+  --input: 217 33% 22%;
+  --ring: 221 78% 58%;
+
+  /* Aesthetics Tokens */
+  --ig-obsidian: #0E121B;
+  --ig-obsidian-deep: #090C13;
+  --ig-surface: #131826;
+  --ig-surface-2: #161C2C;
+  --ig-blue: #4276E8;
+  --ig-blue-hover: #3563CC;
+  --ig-sky: #7DD3FC;
+  --ig-sky-soft: #60A5FA;
+  --ig-ink: #F8FAFC;
+  --ig-body: #CBD5E1;
+  --ig-muted: #94A3B8;
+  --ig-border: rgba(125, 211, 252, 0.16);
+  --ig-stage-sky: radial-gradient(circle at 50% 45%, #EBF6FF 0%, #CBE8FD 58%, #A5D8FA 100%);
+}
+
+html, body {
+  background-color: var(--ig-obsidian) !important;
+  color: var(--ig-body) !important;
+  color-scheme: dark;
+}
+
+/* ---------- Navigation (Obsidian Glass) ---------- */
+nav.fixed {
+  background: rgba(14, 18, 27, 0.86) !important;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(125, 211, 252, 0.14) !important;
+  padding-top: 0.5rem !important;
+  padding-bottom: 0.5rem !important;
+}
+nav.fixed a,
+nav.fixed button {
+  color: var(--ig-ink);
+}
+nav.fixed a:hover {
+  color: var(--ig-sky) !important;
+}
+
+/* Mobile menu injected by inline script */
+[data-mobile-menu] {
+  background: #0E121B !important;
+  border-bottom: 1px solid rgba(125, 211, 252, 0.2) !important;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65) !important;
+}
+[data-mobile-menu] a {
+  color: #F8FAFC !important;
+  border-bottom-color: rgba(125, 211, 252, 0.12) !important;
+}
+[data-mobile-menu] a:hover {
+  color: #7DD3FC !important;
+}
+
+/* Language dropdown in improve.js */
+.imp-lang-menu,
+[data-lang-menu] {
+  background: #131826 !important;
+  border: 1px solid rgba(125, 211, 252, 0.2) !important;
+  color: #F8FAFC !important;
+}
+
+/* ---------- Hero Section (Obsidian + Luminous Sky-Blue Ambient Glow, NO Podium) ---------- */
+section.min-h-screen {
+  background:
+    radial-gradient(ellipse 80% 55% at 50% 25%, rgba(66, 118, 232, 0.22) 0%, rgba(125, 211, 252, 0.08) 42%, transparent 74%),
+    linear-gradient(180deg, #0B0E17 0%, #0E121B 65%, #111726 100%) !important;
+}
+section.min-h-screen h1 {
+  color: #F8FAFC !important;
+  text-shadow: 0 10px 36px rgba(66, 118, 232, 0.28);
+}
+section.min-h-screen h1 span {
+  color: #7DD3FC !important;
+}
+
+/* ---------- Override hardcoded dark-blue inline styles for high contrast on dark ---------- */
+span[style*="rgb(11, 94, 215)"],
+div[style*="rgb(11, 94, 215)"] {
+  color: #7DD3FC !important;
+}
+h1[style*="rgb(11, 94, 215)"],
+h2[style*="rgb(11, 94, 215)"],
+h3[style*="rgb(11, 94, 215)"],
+h4[style*="rgb(11, 94, 215)"] {
+  color: #F8FAFC !important;
+}
+p[style*="rgb(11, 94, 215)"],
+a[style*="rgb(11, 94, 215)"] {
+  color: #CBD5E1 !important;
+}
+
+/* Section headings & copy */
+h1, h2, h3, h4 {
+  color: #F8FAFC;
+}
+.text-primary {
+  color: #60A5FA !important;
+}
+h2.text-primary {
+  color: #F8FAFC !important;
+}
+.text-primary\/70 {
+  color: #7DD3FC !important;
+}
+.text-muted-foreground {
+  color: #94A3B8 !important;
+}
+.text-foreground {
+  color: #F8FAFC !important;
+}
+.text-foreground\/80 {
+  color: #CBD5E1 !important;
+}
+
+/* ---------- Primary & Accent Buttons (matching igroup-aesthetics.pages.dev) ---------- */
+.bg-primary {
+  background: linear-gradient(135deg, #4276E8 0%, #60A5FA 55%, #2B66E5 100%) !important;
+  color: #FFFFFF !important;
+  border-color: rgba(125, 211, 252, 0.25) !important;
+}
+.bg-primary:hover,
+.hover\:bg-primary\/90:hover {
+  background: linear-gradient(135deg, #3563CC 0%, #4276E8 55%, #1E50C2 100%) !important;
+  box-shadow: 0 10px 28px rgba(66, 118, 232, 0.34);
+}
+.bg-primary\/10 {
+  background-color: rgba(66, 118, 232, 0.16) !important;
+}
+.bg-primary\/20 {
+  background-color: rgba(66, 118, 232, 0.24) !important;
+}
+.border-primary\/20,
+.border-primary\/30 {
+  border-color: rgba(125, 211, 252, 0.24) !important;
+}
+
+/* ---------- Dark Surface & Section Overrides ---------- */
+.bg-background {
+  background-color: var(--ig-obsidian) !important;
+}
+.bg-secondary\/30,
+.bg-secondary\/20,
+.bg-secondary\/50 {
+  background-color: #111624 !important;
+}
+.bg-card,
+.bg-card\/50 {
+  background-color: var(--ig-surface) !important;
+  border-color: var(--ig-border) !important;
+}
+.bg-white,
+section.bg-white {
+  background-color: var(--ig-obsidian) !important;
+  color: var(--ig-body) !important;
+}
+#comparison .bg-white,
+#clinical-research .bg-white,
+#services .bg-white,
+#contact .bg-white,
+table.bg-white,
+tr.bg-white {
+  background-color: var(--ig-surface) !important;
+}
+
+/* Keep formerly-inverted dark bands (newsletter banner + footer) deep obsidian */
+section.bg-foreground,
+footer.bg-foreground {
+  background-color: var(--ig-obsidian-deep) !important;
+  color: var(--ig-body) !important;
+  border-top: 1px solid var(--ig-border);
+}
+section.bg-foreground .text-background,
+footer.bg-foreground .text-background {
+  color: #F8FAFC !important;
+}
+section.bg-foreground [class*="text-background/"],
+footer.bg-foreground [class*="text-background/"] {
+  color: #94A3B8 !important;
+}
+section.bg-foreground [class*="text-background/"]:hover,
+footer.bg-foreground [class*="text-background/"]:hover {
+  color: #7DD3FC !important;
+}
+section.bg-foreground [class*="bg-background/"],
+footer.bg-foreground [class*="bg-background/"] {
+  background-color: rgba(255, 255, 255, 0.08) !important;
+  color: #F8FAFC !important;
+  border-color: rgba(125, 211, 252, 0.2) !important;
+}
+
+/* ---------- Product Cards & Luminous Sky-Blue Studio Stage (ZERO Podium) ---------- */
+#products a[data-product],
+#products .rounded-2xl.bg-card {
+  background-color: var(--ig-surface) !important;
+  border: 1px solid rgba(125, 211, 252, 0.16) !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+#products a[data-product]:hover,
+#products .rounded-2xl.bg-card:hover {
+  border-color: rgba(125, 211, 252, 0.45) !important;
+  box-shadow: 0 18px 42px rgba(66, 118, 232, 0.22) !important;
+}
+
+/* Luminous Sky-Blue Studio Backdrop on all product & featured device stages — NO podium, NO pedestal */
+#products .aspect-square,
+#products .aspect-\[4\/3\],
+#products a > div.relative.overflow-hidden,
+#lgt-2660ap a.rounded-3xl,
+#fast-therapies a.rounded-3xl,
+[style*="background-color: rgb(232, 238, 245)"],
+[style*="background-color: rgb(240, 237, 233)"],
+[style*="background-color: rgb(188, 213, 243)"],
+[style*="background-color: rgb(214, 232, 245)"],
+[style*="background-color: rgb(167, 213, 245)"] {
+  background: var(--ig-stage-sky) !important;
+  background-color: #CBE8FD !important;
+  box-shadow: inset 0 0 0 1px rgba(125, 211, 252, 0.3);
+}
+
+/* Blend white/near-white studio cutout device photos seamlessly into the sky-blue backdrop */
+img[src*="0c492d45_70bc55ed2_2222.jpg"],
+img[src*="76237b2f_cc08ffaeb_magnetoerapeuticke-lehatko"],
+img[src*="6ecdb177_longest-medical-cryotherapy-equipment-lgt-2410s"],
+img[src*="cb09d943_professional-shockwave-therapy-machine-lgt-2500s"],
+img[src*="lgt-2900u.webp"],
+img[src*="lgt-2900eu.webp"],
+img[src*="lgt-3500gp.webp"],
+img[src*="lgt-3500lp.webp"],
+img[src*="ttm-3.webp"],
+img[src*="lgt-2660ap-card.webp"],
+img[src*="lgt-2520gp-card.webp"],
+img[src*="lgt-2660ap-feature.webp"],
+img[src*="fast-therapies-enf-feature.webp"] {
+  mix-blend-mode: multiply;
+}
+
+/* Subtle breathing room for full-card white-bg device cutouts */
+#lgt-2660ap a.rounded-3xl,
+#fast-therapies a.rounded-3xl {
+  padding: 12px;
+  border-color: rgba(125, 211, 252, 0.25) !important;
+}
+
+/* Keep QR code scannable with a crisp white quiet zone */
+img[src*="7216d675_f"] {
+  background: #FFFFFF !important;
+  padding: 8px;
+  border-radius: 12px;
+}
+
+/* ---------- Pastel Badges / Pills -> Dark Luminous Pills ---------- */
+.bg-blue-50, .bg-sky-50, .bg-cyan-50 {
+  background-color: rgba(66, 118, 232, 0.16) !important;
+  border-color: rgba(125, 211, 252, 0.28) !important;
+}
+.bg-amber-50 {
+  background-color: rgba(245, 158, 11, 0.15) !important;
+  border-color: rgba(252, 211, 77, 0.28) !important;
+}
+.bg-emerald-50, .bg-teal-50 {
+  background-color: rgba(16, 185, 129, 0.15) !important;
+  border-color: rgba(110, 231, 183, 0.28) !important;
+}
+.bg-purple-50 {
+  background-color: rgba(168, 85, 247, 0.15) !important;
+  border-color: rgba(216, 180, 254, 0.28) !important;
+}
+.bg-red-50 {
+  background-color: rgba(239, 68, 68, 0.15) !important;
+  border-color: rgba(252, 165, 165, 0.28) !important;
+}
+.text-blue-700, .text-sky-700, .text-cyan-700 { color: #7DD3FC !important; }
+.text-amber-700 { color: #FCD34D !important; }
+.text-emerald-700, .text-green-700 { color: #6EE7B7 !important; }
+.text-red-600 { color: #FCA5A5 !important; }
+.border-blue-200, .border-sky-200, .border-cyan-200 {
+  border-color: rgba(125, 211, 252, 0.26) !important;
+}
+
+/* ---------- Tables, Accordions, Forms ---------- */
+table {
+  border-color: var(--ig-border) !important;
+}
+thead, thead tr, th {
+  background-color: #161C2C !important;
+  color: #F8FAFC !important;
+  border-color: var(--ig-border) !important;
+}
+tbody tr {
+  background-color: #131826 !important;
+  border-color: rgba(125, 211, 252, 0.1) !important;
+}
+tbody tr:nth-child(even) {
+  background-color: #101522 !important;
+}
+tbody td {
+  color: #CBD5E1 !important;
+  border-color: rgba(125, 211, 252, 0.1) !important;
+}
+
+details, summary {
+  color: #F8FAFC;
+  border-color: var(--ig-border) !important;
+}
+details summary:hover {
+  color: #7DD3FC;
+}
+
+input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
+textarea,
+select {
+  background-color: #0B0E17 !important;
+  color: #F8FAFC !important;
+  border-color: rgba(125, 211, 252, 0.22) !important;
+}
+input::placeholder,
+textarea::placeholder {
+  color: #64748B !important;
+}
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: #4276E8 !important;
+  box-shadow: 0 0 0 3px rgba(66, 118, 232, 0.28) !important;
+}
+
+/* Home-more links section */
+#home-more {
+  background-color: #0E121B !important;
+  border-top: 1px solid var(--ig-border);
+}
+#home-more a {
+  background-color: #131826 !important;
+  border-color: rgba(125, 211, 252, 0.18) !important;
+  color: #E2E8F0 !important;
+}
+#home-more a:hover {
+  border-color: #4276E8 !important;
+  color: #7DD3FC !important;
+}
+
+/* Newsletter inputs on deep obsidian band */
+section.bg-foreground input:not([type="hidden"]) {
+  background-color: #161C2C !important;
+  color: #F8FAFC !important;
+  border: 1px solid rgba(125, 211, 252, 0.28) !important;
+}
+
+/* Cookie consent banner dark obsidian polish */
+#ig-consent-banner,
+[role="dialog"][aria-label*="עוגיות"],
+[role="dialog"][aria-label*="cookie"] {
+  background: #131826 !important;
+  color: #E2E8F0 !important;
+  border: 1px solid rgba(125, 211, 252, 0.22) !important;
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.65) !important;
+}
+#ig-consent-banner a,
+[role="dialog"][aria-label*="עוגיות"] a {
+  color: #7DD3FC !important;
+}
+#ig-consent-banner button,
+[role="dialog"][aria-label*="עוגיות"] button {
+  border-color: rgba(125, 211, 252, 0.28) !important;
+}
+
+#ig-consent {
+  background: #131826 !important;
+  color: #E2E8F0 !important;
+  border: 1px solid rgba(125, 211, 252, 0.22) !important;
+  border-top: 3px solid #4276E8 !important;
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.65) !important;
+}
+#ig-consent p {
+  color: #CBD5E1 !important;
+}
+#ig-consent .ig-c-accept {
+  background: linear-gradient(135deg, #4276E8 0%, #60A5FA 55%, #2B66E5 100%) !important;
+  color: #FFFFFF !important;
+  border: none !important;
+}
+#ig-consent .ig-c-reject {
+  background: #161C2C !important;
+  color: #E2E8F0 !important;
+  border: 1px solid rgba(125, 211, 252, 0.28) !important;
+}
+#ig-consent .ig-c-privacy {
+  color: #7DD3FC !important;
+}
