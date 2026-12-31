@@ -257,6 +257,8 @@
   var nameField = document.getElementById('full_name');
   var sticky = document.getElementById('sticky-cta');
   var submitted = false;
+  var aligningToLead = false;
+  var alignTimer = 0;
 
   function lockHoneypot() {
     var honey = form && form.querySelector('[name="_honey"]');
@@ -277,13 +279,85 @@
     document.body.classList.toggle('has-sticky-cta', !!show);
   }
 
+  function viewportHeight() {
+    return window.visualViewport ? window.visualViewport.height : window.innerHeight;
+  }
+
+  function leadFormAligned() {
+    if (!lead) return false;
+    var leadRect = lead.getBoundingClientRect();
+    var viewH = viewportHeight();
+    if (leadRect.top < 0 || leadRect.top > 36) return false;
+    if (!nameField || submitted) return leadRect.top >= 0 && leadRect.bottom > 0;
+    var nameRect = nameField.getBoundingClientRect();
+    return nameRect.top >= 0 && nameRect.bottom <= viewH - 8 && nameRect.height > 0;
+  }
+
+  function snapLeadToTop() {
+    if (!lead) return;
+    var top = Math.max(0, Math.round(lead.getBoundingClientRect().top + window.pageYOffset - 12));
+    window.scrollTo({top: top, behavior: 'instant'});
+  }
+
+  function focusNameField() {
+    if (nameField && !submitted) nameField.focus({preventScroll: true});
+  }
+
+  function finishLeadAlign() {
+    if (!leadIsSettling) return;
+    snapLeadToTop();
+    if (!leadFormAligned()) snapLeadToTop();
+    focusNameField();
+    if (!leadFormAligned()) {
+      snapLeadToTop();
+      focusNameField();
+    }
+    leadIsSettling = false;
+    aligningToLead = false;
+    setTimeout(function () {
+      if (!submitted && nameField && document.activeElement === nameField && !leadFormAligned()) {
+        snapLeadToTop();
+        focusNameField();
+      }
+    }, 350);
+  }
+
+  var leadIsSettling = false;
+
   function scrollToLead(e) {
     if (!lead) return;
     if (e) e.preventDefault();
-    lead.scrollIntoView({behavior: 'smooth', block: 'start'});
     if (history.replaceState) history.replaceState(null, '', '#lead');
-    if (nameField && !submitted) {
-      setTimeout(function () { nameField.focus({preventScroll: true}); }, 350);
+    aligningToLead = true;
+    leadIsSettling = true;
+    setStickyVisible(false);
+    var top = Math.max(0, Math.round(lead.getBoundingClientRect().top + window.pageYOffset - 12));
+    window.scrollTo({top: top, behavior: 'smooth'});
+
+    if (alignTimer) clearTimeout(alignTimer);
+    var started = Date.now();
+    function waitForScroll() {
+      var nearTarget = Math.abs((window.pageYOffset || 0) - top) < 4 || leadFormAligned();
+      if (nearTarget || Date.now() - started > 1800) {
+        finishLeadAlign();
+        return;
+      }
+      alignTimer = setTimeout(waitForScroll, 50);
+    }
+    if ('onscrollend' in window) {
+      window.addEventListener('scrollend', function onScrollEnd() {
+        window.removeEventListener('scrollend', onScrollEnd);
+        finishLeadAlign();
+      });
+    }
+    alignTimer = setTimeout(waitForScroll, 80);
+  }
+
+  function keepFocusedFieldVisible() {
+    if (submitted || !nameField || document.activeElement !== nameField) return;
+    if (!leadFormAligned()) {
+      snapLeadToTop();
+      focusNameField();
     }
   }
 
@@ -302,12 +376,18 @@
         return;
       }
       var formInView = entries.some(function (entry) { return entry.isIntersecting; });
-      setStickyVisible(!formInView);
+      setStickyVisible(!formInView && !aligningToLead);
     }, {threshold: 0.08});
     io.observe(lead);
   } else if (sticky) {
     setStickyVisible(true);
   }
+
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', keepFocusedFieldVisible);
+    window.visualViewport.addEventListener('scroll', keepFocusedFieldVisible);
+  }
+  window.addEventListener('resize', keepFocusedFieldVisible);
 
   if (!form) return;
   lockHoneypot();
