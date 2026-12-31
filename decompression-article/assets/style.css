@@ -180,3 +180,73 @@ body.ar .quote{padding:4px 16px 4px 0}
   .inquiry form{padding:14px}
   .quote{font-size:18px}
 }
+
+/* Restore the light news-article palette after the site-wide dark theme. */
+html,body.he,body.ar{
+  background:#f3f4f6 !important;
+  color:#1f2a37 !important;
+  color-scheme:light;
+}
+body.he .article,
+body.ar .article,
+body.he .article p,
+body.ar .article p,
+body.he .article li,
+body.ar .article li,
+body.he .factbox p,
+body.ar .factbox p,
+body.he .press li,
+body.ar .press li{
+  color:#1f2a37 !important;
+}
+body.he h1,body.ar h1,body.he h2,body.ar h2,body.he h3,body.ar h3,body.he h4,body.ar h4{
+  color:#111827;
+}
+body.he .article h2,body.ar .article h2,body.he h1.headline,body.ar h1.headline{color:#111827 !important}
+body.he .inquiry-head h2,body.ar .inquiry-head h2,body.he .demo-box .demo-head,body.ar .demo-box .demo-head{color:#fff !important}
+body.he .inquiry-head p,body.ar .inquiry-head p{color:#e5e7eb !important}
+body.he .quote,body.ar .quote{color:#0f3d5e !important}
+body.he .deck,body.ar .deck{color:#1f2a37 !important}
+body.he input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
+body.ar input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
+body.he select,body.ar select,body.he textarea,body.ar textarea{
+  background-color:#fff !important;
+  color:#111827 !important;
+  border-color:#6b7280 !important;
+  box-shadow:none !important;
+}
+body.he input:focus,body.ar input:focus,body.he select:focus,body.ar select:focus{
+  border-color:#0f3d5e !important;
+  box-shadow:none !important;
+}
+
+.hp input{
+  pointer-events:none;
+}
+.sticky-cta{display:none}
+.lead-success:focus{outline:2px solid #15803d;outline-offset:2px}
+
+@media (max-width:899px){
+  .sticky-cta{
+    display:block;
+    position:fixed;
+    inset-inline:0;
+    bottom:0;
+    z-index:40;
+    padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));
+    background:rgba(255,255,255,.97);
+    border-top:1px solid #e5e7eb;
+    box-shadow:0 -6px 18px rgba(17,24,39,.12);
+  }
+  .sticky-cta[hidden]{display:none !important}
+  .sticky-cta .btn{
+    display:block;
+    width:100%;
+    background:#e65c00;
+    border-color:#e65c00;
+    color:#fff;
+    font-size:16px;
+    padding:13px 16px;
+  }
+  body.has-sticky-cta{padding-bottom:78px}
+}
