@@ -28,6 +28,7 @@
 <meta name="theme-color" content="#0E121B">
 <link rel="icon" type="image/png" href="/assets/img/favicon-aesthetics.png">
 <link rel="stylesheet" href="/assets/aesthetics-theme.css?v=1">
+<link rel="stylesheet" href="../assets/style.css?v=2">
 </head>
 <body class="he">
 
@@ -145,7 +146,7 @@
       <p>מלאו את הפרטים ונציג I-Group יחזור אליכם לתיאום הדגמה קלינית של מערכות הדקומפרסיה.</p>
     </div>
     <form id="lead-form" method="POST" accept-charset="UTF-8">
-      <div class="hp" aria-hidden="true"><label>אל תמלאו שדה זה<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
+      <div class="hp" aria-hidden="true" inert><label>אל תמלאו שדה זה<input type="text" name="_honey" tabindex="-1" autocomplete="off" readonly aria-hidden="true"></label></div>
 
       <div class="fields">
         <div class="field">
@@ -157,8 +158,8 @@
           <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required>
         </div>
         <div class="field">
-          <label for="clinic">שם הקליניקה / המרכז <span class="req">*</span></label>
-          <input id="clinic" name="clinic" type="text" autocomplete="organization" required>
+          <label for="clinic">שם הקליניקה / המרכז</label>
+          <input id="clinic" name="clinic" type="text" autocomplete="organization">
         </div>
         <div class="field">
           <label for="role">תפקיד מקצועי <span class="req">*</span></label>
@@ -245,18 +246,45 @@
   <div class="disclaimer">המידע בכתבה הוא כללי ואינו מהווה ייעוץ רפואי. ההתאמה לטיפול, ההתוויות ונגד-ההתוויות נקבעות על ידי איש מקצוע מוסמך ובהתאם להוראות היצרן. תוצאות המחקר המוצג מתייחסות לאוכלוסיית המחקר בלבד ואין בהן הבטחה לתוצאה. © 2026 I-Group Medical Tech</div>
 </footer>
 
+<div class="sticky-cta" id="sticky-cta">
+  <a class="btn" href="#lead">לתיאום הדגמה באולם התצוגה</a>
+</div>
+
 <script>
 (function () {
   var lead = document.getElementById('lead');
   var form = document.getElementById('lead-form');
+  var nameField = document.getElementById('full_name');
+  var sticky = document.getElementById('sticky-cta');
+  var submitted = false;
+
+  function lockHoneypot() {
+    var honey = form && form.querySelector('[name="_honey"]');
+    if (!honey) return;
+    honey.setAttribute('tabindex', '-1');
+    honey.setAttribute('autocomplete', 'off');
+    honey.setAttribute('readonly', 'readonly');
+    honey.setAttribute('aria-hidden', 'true');
+    honey.addEventListener('focus', function () {
+      honey.blur();
+      if (nameField) nameField.focus({preventScroll: true});
+    });
+  }
+
+  function setStickyVisible(show) {
+    if (!sticky) return;
+    sticky.hidden = !show;
+    document.body.classList.toggle('has-sticky-cta', !!show);
+  }
 
   function scrollToLead(e) {
     if (!lead) return;
     if (e) e.preventDefault();
     lead.scrollIntoView({behavior: 'smooth', block: 'start'});
     if (history.replaceState) history.replaceState(null, '', '#lead');
-    var first = form && form.querySelector('input:not([type=hidden]), select');
-    if (first) setTimeout(function () { first.focus({preventScroll: true}); }, 350);
+    if (nameField && !submitted) {
+      setTimeout(function () { nameField.focus({preventScroll: true}); }, 350);
+    }
   }
 
   document.querySelectorAll('a[href="#lead"]').forEach(function (link) {
@@ -267,22 +295,58 @@
     setTimeout(function () { scrollToLead(); }, 50);
   }
 
+  if (sticky && lead && 'IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      if (submitted) {
+        setStickyVisible(false);
+        return;
+      }
+      var formInView = entries.some(function (entry) { return entry.isIntersecting; });
+      setStickyVisible(!formInView);
+    }, {threshold: 0.08});
+    io.observe(lead);
+  } else if (sticky) {
+    setStickyVisible(true);
+  }
+
   if (!form) return;
+  lockHoneypot();
 
   var WEBHOOK = 'https://hook.eu1.make.com/ekqkvxc8hny1w1aa9zjipnnc51mwvrvg';
   var SUCCESS_TEXT = 'תודה, הפרטים התקבלו. נציג I-Group יחזור אליכם בהקדם לתיאום הדגמה באולם התצוגה.';
+  var SUCCESS_HEAD = 'הפרטים התקבלו';
+  var SUCCESS_SUB = 'נציג I-Group יחזור אליכם בהקדם לתיאום הדגמה באולם התצוגה.';
   var ERROR_TEXT = 'לא הצלחנו לשלוח את הפרטים. נסו שוב או התקשרו ל-054-9007723.';
   var SENDING_TEXT = 'שולח פרטים...';
   var errorBox = document.getElementById('lead-error');
   var btn = form.querySelector('button[type="submit"]');
   var submitLabel = btn ? btn.textContent : '';
 
+  function visibleLeadLooksComplete() {
+    return !!(form.full_name && form.full_name.value.trim()
+      && form.phone && form.phone.value.trim()
+      && form.role && form.role.value
+      && form.city && form.city.value.trim());
+  }
+
   function showSuccess() {
+    submitted = true;
+    setStickyVisible(false);
+    var head = lead && lead.querySelector('.inquiry-head');
+    if (head) {
+      var title = head.querySelector('h2');
+      var sub = head.querySelector('p');
+      if (title) title.textContent = SUCCESS_HEAD;
+      if (sub) sub.textContent = SUCCESS_SUB;
+    }
     var box = document.createElement('div');
     box.className = 'lead-success';
     box.setAttribute('role', 'status');
+    box.setAttribute('tabindex', '-1');
     box.textContent = SUCCESS_TEXT;
     form.replaceWith(box);
+    lead.scrollIntoView({behavior: 'smooth', block: 'start'});
+    setTimeout(function () { box.focus({preventScroll: true}); }, 50);
   }
 
   function showError() {
@@ -302,8 +366,11 @@
 
     var honey = form.querySelector('[name="_honey"]');
     if (honey && honey.value) {
-      showSuccess();
-      return;
+      if (!visibleLeadLooksComplete()) {
+        showSuccess();
+        return;
+      }
+      honey.value = '';
     }
 
     if (errorBox) {
